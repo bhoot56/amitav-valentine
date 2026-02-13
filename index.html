@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Amitav</title>
+<style>
+  body {
+    background-color: #fff0f3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .valentine-card {
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(255, 77, 109, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    padding: 40px 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .valentine-card:hover {
+    transform: scale(1.02);
+  }
+
+  .heart {
+    font-size: 60px;
+    animation: heartbeat 1.2s infinite;
+    margin-bottom: 15px;
+  }
+
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+    60% { transform: scale(1); }
+  }
+
+  h1 { 
+    font-size: 1.8em; 
+    margin: 0 0 20px 0; 
+    font-weight: 700;
+    letter-spacing: 1px;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+    padding-bottom: 10px;
+    width: 100%;
+  }
+
+  p { 
+    font-size: 1.05em; 
+    line-height: 1.6; 
+    opacity: 0.95; 
+    margin-bottom: 25px;
+    font-style: italic;
+  }
+
+  .signature {
+    font-weight: bold;
+    font-size: 1.1em;
+    background: rgba(255,255,255,0.2);
+    padding: 10px 20px;
+    border-radius: 50px;
+  }
+
+  /* Floating hearts background */
+  .bg-heart {
+    position: fixed;
+    color: #ffb3c1;
+    font-size: 20px;
+    z-index: -1;
+    top: 100vh;
+    animation: float 4s linear forwards;
+  }
+
+  @keyframes float {
+    to { transform: translateY(-110vh); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="valentine-card">
+  <div class="heart">❤️</div>
+  <h1>For my Amitav</h1>
+  <p>
+    "This is to the boy, who made it worth living everyday, who made me smile through the worst disasters, and made me believe in myself even when I refused to do so. This is to inform— I love you the most. You are the only part of my life that still excites me :). I love you so so soooo much!"
+  </p>
+  
+  <div class="signature">
+    Happy Valentine's Day!
+  </div>
+</div>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('bg-heart');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+    
+    setTimeout(() => { heart.remove(); }, 4000);
+  }
+  setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
